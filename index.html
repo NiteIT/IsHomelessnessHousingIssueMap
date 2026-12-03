@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Is Homelessness a Housing Issue?</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+    .charts { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+    .state { stroke: #fff; stroke-width: 0.75; cursor: pointer; }
+    .state.hovered { stroke: #222; stroke-width: 1.5; }
+    .state.selected { stroke: #222; stroke-width: 2.5; }
+    .colorGridBox { stroke: #fff; stroke-width: 1; }
+    .colorGridBox.selected { stroke: #222; stroke-width: 2.5; }
+    .tooltip {
+      position: absolute; pointer-events: none; opacity: 0;
+      background: white; border: 1px solid #ccc; border-radius: 4px;
+      padding: 6px 8px; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,.15);
+    }
+    #detail-title { font-weight: 600; margin: 0 0 4px; }
+    #detail { font-size: 14px; line-height: 1.5; max-width: 260px; }
+    .source { font-size: 12px; color: #666; max-width: 760px; }
+  </style>
+</head>
+<body>
+  <h1>Is Homelessness a Housing Issue?</h1>
+  <label>Housing cost for:
+    <select id="housingColumn">
+      <option value="housing_1p0c">1 adult, no kids</option>
+      <option value="housing_2p0c">2 adults, no kids</option>
+      <option value="housing_2p2c">Adults with 1-2 kids</option>
+      <option value="housing_2p4c">Adults with 3-4 kids</option>
+    </select>
+  </label>
+  <div class="charts">
+    <div id="map"></div>
+    <div>
+      <div id="legend"></div>
+      <p id="detail-title"></p>
+      <div id="detail"></div>
+    </div>
+  </div>
+  <div class="tooltip" id="tooltip"></div>
+  <p class="source">
+    Sources:<br>
+    <br>USHUD 2023 Point-in-Time counts: https://www.huduser.gov/portal/datasets/ahar/2023-ahar-part-1-pit-estimates-of-homelessness-in-the-us.html<br>
+    <br>Cost of living for 2023: https://www.kaggle.com/datasets/asaniczka/us-cost-of-living-dataset-3171-counties<br>
+    <br>U.S. Census Bureau population estimates for July 1, 2023: https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-total.html<br>
+    <br>Bivariate choropleth: https://observablehq.com/@d3/bivariate-choropleth
+  </p>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="main.js"></script>
+</body>
+</html>
